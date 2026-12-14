@@ -2,20 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<script>if(localStorage.getItem('mg_portal_auth')!=='1'){location.replace('https://gabrielatrilha.github.io/MagnumImport/');}</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estoque Emultec por Estado — 14/12/2026</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; color: #1a1a1a; padding: 24px; }
-
-
-
-
-
-
-
+#login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; }
+#login-screen h2 { font-size: 20px; color: #1f4e79; margin-bottom: 6px; }
+#login-screen p { font-size: 13px; color: #888; margin-bottom: 20px; }
+#login-screen input { padding: 10px 16px; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; width: 260px; margin-bottom: 12px; font-family: inherit; }
+#login-screen input:focus { outline: none; border-color: #1f4e79; }
+#login-screen button { padding: 10px 24px; font-size: 14px; background: #1f4e79; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; }
+#login-screen button:hover { background: #163a5c; }
 #login-screen .error { color: #d32f2f; font-size: 12px; margin-top: 8px; display: none; }
 #app { display: none; }
 h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #1f4e79; }
@@ -49,10 +47,6 @@ tfoot td.num { text-align: right; }
 </style>
 </head>
 <body>
-
-
-
-
 
 <div id="login-screen">
   <h2>Estoque Emultec</h2>
@@ -90,13 +84,140 @@ tfoot td.num { text-align: right; }
 <div id="tableWrap"></div>
 
 <script>
-// No individual password - portal handles authentication
-document.addEventListener('DOMContentLoaded', function(){
-  var ls = document.getElementById('login-screen');
-  var app = document.getElementById('app');
-  if(ls) ls.style.display = 'none';
-  if(app) app.style.display = 'block';
+const allData = [
+  {f:"ANASTOMAT",cod:"ZSR-DCA-12C",d:"Circuncisão 12C",rs:1,sc:0,sp:0,pr:1,ba:0,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-14C",d:"Circuncisão 14C",rs:2,sc:1,sp:1,pr:1,ba:0,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-16C",d:"Circuncisão 16C",rs:1,sc:1,sp:1,pr:2,ba:0,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-18C",d:"Circuncisão 18C",rs:1,sc:1,sp:2,pr:6,ba:1,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-22C",d:"Circuncisão 22C",rs:3,sc:10,sp:6,pr:10,ba:2,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-26C",d:"Circuncisão 26C",rs:9,sc:15,sp:5,pr:10,ba:5,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-30C",d:"Circuncisão 30C",rs:12,sc:13,sp:5,pr:9,ba:5,p:732.0},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-34C",d:"Circuncisão 34C",rs:9,sc:12,sp:5,pr:8,ba:5,p:732.0},
+  {f:"CALIBER",cod:"VCB-10 X 8",d:"Membrana Reconstrutora",rs:2,sc:0,sp:3,pr:3,ba:2,p:3255.0},
+  {f:"ELEFANT",cod:"ASP165",d:"Cânula Irrigação 35cm",rs:4,sc:2,sp:0,pr:1,ba:0,p:400.0},
+  {f:"ELEFANT",cod:"ASP185",d:"Cânula Irrigação 45cm",rs:647,sc:14,sp:32,pr:11,ba:6,p:400.0},
+  {f:"INFRA",cod:"ES2814",d:"Prótese Titan Infrapubic 14cm",rs:2,sc:0,sp:0,pr:0,ba:0,p:17325.0},
+  {f:"INFRA",cod:"ES2816",d:"Prótese Titan Infrapubic 16cm",rs:4,sc:0,sp:0,pr:0,ba:0,p:17325.0},
+  {f:"INFRA",cod:"ES2818",d:"Prótese Titan Infrapubic 18cm",rs:5,sc:0,sp:1,pr:3,ba:0,p:17325.0},
+  {f:"INFRA",cod:"ES2820",d:"Prótese Titan Infrapubic 20cm",rs:6,sc:0,sp:0,pr:0,ba:0,p:17325.0},
+  {f:"INFRA",cod:"ES2822",d:"Prótese Titan Infrapubic 22cm",rs:1,sc:0,sp:0,pr:0,ba:0,p:17325.0},
+  {f:"KIT DE MONTAGEM",cod:"519150",d:"Kit Montagem s/ Extensor",rs:3,sc:0,sp:1,pr:2,ba:2,p:3750.0},
+  {f:"KIT DE MONTAGEM",cod:"519170",d:"Kit Montagem Titan",rs:0,sc:0,sp:0,pr:0,ba:0,p:4200.0},
+  {f:"KIT DE MONTAGEM",cod:"519310",d:"Extensor Prótese Titan 0,5",rs:2,sc:0,sp:1,pr:2,ba:1,p:750.0},
+  {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",rs:12,sc:2,sp:3,pr:8,ba:3,p:4000.0},
+  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",rs:10,sc:1,sp:3,pr:7,ba:3,p:4000.0},
+  {f:"MALEAVEL",cod:"519270",d:"Implante Maleável Genesis 13mm",rs:10,sc:2,sp:3,pr:6,ba:3,p:4000.0},
+  {f:"NARROW INFRA",cod:"519300",d:"Narrow Kit Montagem Titan",rs:2,sc:0,sp:0,pr:0,ba:0,p:1000.0},
+  {f:"NARROW INFRA",cod:"EN2814",d:"Prótese NB Infra 14cm",rs:1,sc:0,sp:0,pr:0,ba:0,p:16000.0},
+  {f:"NARROW INFRA",cod:"EN2816",d:"Prótese NB Infra 16cm",rs:1,sc:0,sp:0,pr:0,ba:0,p:16000.0},
+  {f:"NARROW INFRA",cod:"EN2818",d:"Prótese NB Infra 18cm",rs:1,sc:0,sp:0,pr:0,ba:0,p:16000.0},
+  {f:"PENO",cod:"E17924",d:"Prótese Titan Escrotal 24cm",rs:1,sc:0,sp:1,pr:0,ba:0,p:17325.0},
+  {f:"PENO",cod:"ES2914",d:"Prótese Titan Escrotal 14cm",rs:1,sc:0,sp:2,pr:2,ba:1,p:17325.0},
+  {f:"PENO",cod:"ES2916",d:"Prótese Titan Escrotal 16cm",rs:3,sc:0,sp:2,pr:2,ba:1,p:17325.0},
+  {f:"PENO",cod:"ES2918",d:"Prótese Titan Escrotal 18cm",rs:3,sc:0,sp:2,pr:3,ba:1,p:17325.0},
+  {f:"PENO",cod:"ES2920",d:"Prótese Titan Escrotal 20cm",rs:1,sc:0,sp:1,pr:0,ba:1,p:17325.0},
+  {f:"PENO",cod:"ES2922",d:"Prótese Titan Escrotal 22cm",rs:0,sc:0,sp:2,pr:2,ba:1,p:17325.0},
+  {f:"RESERVATORIO",cod:"ER8075",d:"Reservatório OTR 75cc",rs:3,sc:0,sp:2,pr:2,ba:1,p:6350.0},
+  {f:"RESERVATORIO",cod:"ER8125",d:"Reservatório OTR 125cc",rs:7,sc:0,sp:1,pr:2,ba:1,p:6050.0},
+  {f:"UROLIFT",cod:"UL400-AM",d:"System Implante Urológico",rs:0,sc:3,sp:0,pr:8,ba:0,p:1571.65},
+  {f:"UROLIFT",cod:"UL400-4",d:"System 4 Implantes",rs:54,sc:16,sp:13,pr:10,ba:12,p:1571.65}
+];
+
+const familias = [...new Set(allData.map(d=>d.f))];
+const famWrap = document.getElementById('famBtns');
+familias.forEach(f => {
+  const b = document.createElement('button');
+  b.className = 'btn';
+  b.dataset.val = f;
+  b.textContent = f;
+  famWrap.appendChild(b);
 });
+
+let selEst = 'ALL', selFam = 'ALL';
+
+document.getElementById('estBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  selEst = btn.dataset.val;
+  document.querySelectorAll('#estBtns .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+});
+
+document.getElementById('famBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  selFam = btn.dataset.val;
+  document.querySelectorAll('#famBtns .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+});
+
+document.getElementById('hideZero').addEventListener('change', render);
+
+function render() {
+  const hideZero = document.getElementById('hideZero').checked;
+  let data = selFam === 'ALL' ? [...allData] : allData.filter(d=>d.f===selFam);
+  data.sort((a,b) => {
+    if (a.f !== b.f) return a.f.localeCompare(b.f);
+    const na = parseFloat((a.d.match(/(\d+[\.,]?\d*)\s*(cm|C|mm)?/i)||[])[1]) || 0;
+    const nb = parseFloat((b.d.match(/(\d+[\.,]?\d*)\s*(cm|C|mm)?/i)||[])[1]) || 0;
+    if (na !== nb) return na - nb;
+    return a.d.localeCompare(b.d);
+  });
+  const showAll = selEst === 'ALL';
+  const states = showAll ? ['rs','sc','sp','pr','ba'] : [selEst];
+  const sLabels = {rs:'RS',sc:'SC',sp:'SP',pr:'PR',ba:'BA'};
+  const sColors = {rs:'#3266ad',sc:'#1D9E75',sp:'#D85A30',pr:'#7F77DD',ba:'#E6A817'};
+
+  if (hideZero) {
+    data = showAll ? data.filter(d=>(d.rs+d.sc+d.sp+d.pr+d.ba)>0) : data.filter(d=>d[selEst]>0);
+  }
+
+  document.getElementById('countLabel').textContent = data.length + ' produtos';
+
+  let currentFam = '';
+  let html = '<table><thead><tr><th>Família</th><th>Código</th><th>Descrição</th>';
+  states.forEach(s => { html += '<th class="num" style="min-width:60px;">'+sLabels[s]+'</th>'; });
+  html += '<th class="num">Total</th></tr></thead><tbody>';
+
+  const totals = {}; states.forEach(s=>totals[s]=0); let gt=0;
+
+  data.forEach(r => {
+    const t = states.reduce((sum,s)=>sum+r[s],0);
+    states.forEach(s=>totals[s]+=r[s]); gt+=t;
+    const nf = r.f!==currentFam; if(nf) currentFam=r.f;
+    html += '<tr class="'+(nf?'fam-start':'')+'">';
+    html += '<td class="fam">'+(nf?r.f:'')+'</td>';
+    html += '<td class="cod">'+r.cod+'</td>';
+    html += '<td>'+r.d+'</td>';
+    states.forEach(s => { html += '<td class="num">'+(r[s]||'<span class="dash">-</span>')+'</td>'; });
+    html += '<td class="num" style="font-weight:600;">'+t+'</td></tr>';
+  });
+
+  html += '</tbody><tfoot><tr><td colspan="3">Total</td>';
+  states.forEach(s => { html += '<td class="num">'+totals[s]+'</td>'; });
+  html += '<td class="num">'+gt+'</td></tr></tfoot></table>';
+
+  if (!data.length) html = '<p style="padding:20px;color:#aaa;">Nenhum produto com saldo para este filtro.</p>';
+  document.getElementById('tableWrap').innerHTML = html;
+}
+
+render();
+</script>
+</div>
+
+<script>
+function checkPwd() {
+  var p = document.getElementById('pwd').value;
+  if (btoa(p) === 'bWFnbnVtQGVzdG9xdWU=') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  } else {
+    document.getElementById('pwd-error').style.display = 'block';
+    document.getElementById('pwd').value = '';
+  }
+}
 </script>
 </body>
 </html>
