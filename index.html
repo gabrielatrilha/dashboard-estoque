@@ -48,35 +48,118 @@ tfoot td.num { text-align: right; }
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="loginOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0f172a;z-index:99999;display:flex;justify-content:center;align-items:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-<div style="text-align:center;color:#e2e8f0">
-<h1 style="font-size:1.5rem;margin-bottom:0.5rem;color:#fff">Dashboard de Estoque</h1>
-<p style="color:#94a3b8;margin-bottom:1.5rem;font-size:0.9rem">Magnum Import</p>
-<div style="background:#1e293b;padding:2rem;border-radius:12px;min-width:300px;border:1px solid #334155">
-<input type="password" id="dashPw" placeholder="Senha" onkeydown="if(event.key==='Enter')checkDashPw()" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem;box-sizing:border-box;outline:none;margin-bottom:12px">
-<button onclick="checkDashPw()" style="width:100%;padding:10px;border-radius:8px;border:none;background:#3b82f6;color:#fff;font-size:1rem;cursor:pointer;font-weight:500">Entrar</button>
-<div id="dashPwErr" style="color:#f87171;margin-top:10px;font-size:0.85rem;display:none">Senha incorreta</div>
+
+
+
+
+<div id="login-screen">
+  <h2>Estoque Emultec</h2>
+  <p>Digite a senha para acessar o relatório</p>
+  <input type="password" id="pwd" placeholder="Senha" onkeydown="if(event.key==='Enter')checkPwd()">
+  <button onclick="checkPwd()">Entrar</button>
+  <span class="error" id="pwd-error">Senha incorreta</span>
 </div>
+
+<div id="app">
+<h1>Relatório de Estoque por Estado</h1>
+<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 14/12/2026</p>
+
+
+<p class="section-label">Estado</p>
+<div class="btn-group" id="estBtns">
+  <button class="btn active" data-val="ALL">Todos</button>
+  <button class="btn" data-val="rs"><span class="dot" style="background:#3266ad"></span>RS (C61)</button>
+  <button class="btn" data-val="sc"><span class="dot" style="background:#1D9E75"></span>SC (C67)</button>
+  <button class="btn" data-val="sp"><span class="dot" style="background:#D85A30"></span>SP (C63)</button>
+  <button class="btn" data-val="pr"><span class="dot" style="background:#7F77DD"></span>PR (C64)</button>
+  <button class="btn" data-val="ba"><span class="dot" style="background:#E6A817"></span>BA (C68)</button>
 </div>
+
+<p class="section-label">Família</p>
+<div class="btn-group" id="famBtns">
+  <button class="btn active" data-val="ALL">Todas</button>
 </div>
+
+<div class="controls no-print">
+  <label><input type="checkbox" id="hideZero" checked> Ocultar zerados</label>
+  <span class="count" id="countLabel"></span>
+</div>
+
+<div id="tableWrap"></div>
+
 <script>
+var H='553482c9a55796cde4fb5c9a178a50d76fe0e8d826637b9a3b659c45063e7082';
+async function checkPwd(){
+  var v=document.getElementById('pwd').value;
+  var buf=new TextEncoder().encode(v);
+  var hb=await crypto.subtle.digest('SHA-256',buf);
+  var hx=Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  if(hx===H){
+    sessionStorage.setItem('mg_est_auth','1');
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+  } else {
+    document.getElementById('pwd-error').style.display='block';
+    document.getElementById('pwd').value='';
+  }
+}
 (function(){
-  var SK='mg_est_auth';
-  var H='553482c9a55796cde4fb5c9a178a50d76fe0e8d826637b9a3b659c45063e7082';
-  if(sessionStorage.getItem(SK)==='1'){document.getElementById('loginOverlay').style.display='none';}
-  else{document.getElementById('dashPw').focus();}
-  window.checkDashPw=async function(){
-    var v=document.getElementById('dashPw').value;
-    var buf=new TextEncoder().encode(v);
-    var hb=await crypto.subtle.digest('SHA-256',buf);
-    var hx=Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
-    if(hx===H){sessionStorage.setItem(SK,'1');document.getElementById('loginOverlay').style.display='none';}
-    else{document.getElementById('dashPwErr').style.display='block';document.getElementById('dashPw').value='';document.getElementById('dashPw').focus();}
-  };
+  if(sessionStorage.getItem('mg_est_auth')==='1'){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+  }
 })();
-</script>
-<!-- END LOGIN SCREEN -->
+</script>E html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estoque Emultec por Estado — 14/12/2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; color: #1a1a1a; padding: 24px; }
+#login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; }
+#login-screen h2 { font-size: 20px; color: #1f4e79; margin-bottom: 6px; }
+#login-screen p { font-size: 13px; color: #888; margin-bottom: 20px; }
+#login-screen input { padding: 10px 16px; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; width: 260px; margin-bottom: 12px; font-family: inherit; }
+#login-screen input:focus { outline: none; border-color: #1f4e79; }
+#login-screen button { padding: 10px 24px; font-size: 14px; background: #1f4e79; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; }
+#login-screen button:hover { background: #163a5c; }
+#login-screen .error { color: #d32f2f; font-size: 12px; margin-top: 8px; display: none; }
+#app { display: none; }
+h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #1f4e79; }
+.subtitle { font-size: 13px; color: #888; margin-bottom: 20px; }
+.section-label { font-size: 12px; color: #777; margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.btn { font-size: 12px; padding: 6px 14px; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #555; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.btn:hover { background: #eef3f9; border-color: #aaa; }
+.btn.active { background: #1f4e79; color: #fff; border-color: #1f4e79; font-weight: 600; }
+.btn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.controls { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.controls label { font-size: 12px; color: #777; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.count { font-size: 12px; color: #aaa; margin-left: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+thead th { background: #1f4e79; color: #fff; font-weight: 500; font-size: 12px; padding: 10px 8px; text-align: left; }
+thead th.num { text-align: right; }
+tbody td { padding: 7px 8px; font-size: 12px; border-bottom: 1px solid #eee; }
+tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody td.fam { font-weight: 600; font-size: 11px; }
+tbody td.cod { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; }
+tbody tr.fam-start td { border-top: 2px solid #d0dbe6; }
+tbody tr:hover td { background: #f0f5fa; }
+tfoot td { background: #1f4e79; color: #fff; font-weight: 600; font-size: 12px; padding: 10px 8px; }
+tfoot td.num { text-align: right; }
+.dash { color: #ccc; }
+@media print {
+  body { padding: 10px; background: #fff; }
+  .btn-group, .controls, .no-print { display: none !important; }
+  table { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+
 
 
 
