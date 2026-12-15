@@ -166,7 +166,7 @@ function render() {
   document.getElementById('countLabel').textContent = data.length + ' produtos';
 
   let currentFam = '';
-  let html = '<table><thead><tr><th>Família</th><th>Código</th><th>Descrição</th>';
+  let html = '<table><thead><tr><th>Família</th><th>Código</th><th>Descrição</th><th class="num">Valor Unit.</th>';
   states.forEach(s => { html += '<th class="num" style="min-width:60px;">'+sLabels[s]+'</th>'; });
   html += '<th class="num">Total</th></tr></thead><tbody>';
 
@@ -180,11 +180,12 @@ function render() {
     html += '<td class="fam">'+(nf?r.f:'')+'</td>';
     html += '<td class="cod">'+r.cod+'</td>';
     html += '<td>'+r.d+'</td>';
+    html += '<td class="num" style="white-space:nowrap;">'+(r.p?'R$ '+r.p.toLocaleString('pt-BR',{minimumFractionDigits:2}):'\u2014')+'</td>';
     states.forEach(s => { html += '<td class="num">'+(r[s]||'<span class="dash">-</span>')+'</td>'; });
     html += '<td class="num" style="font-weight:600;">'+t+'</td></tr>';
   });
 
-  html += '</tbody><tfoot><tr><td colspan="3">Total</td>';
+  html += '</tbody><tfoot><tr><td colspan="4">Total</td>';
   states.forEach(s => { html += '<td class="num">'+totals[s]+'</td>'; });
   html += '<td class="num">'+gt+'</td></tr></tfoot></table>';
 
