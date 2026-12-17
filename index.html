@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estoque Emultec por Estado — 16/12/2026</title>
+<title>Estoque Emultec por Estado — 17/12/2026</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; color: #1a1a1a; padding: 24px; }
@@ -43,7 +43,8 @@ tfoot td.num { text-align: right; }
 
 <div id="app">
 <h1>Relatório de Estoque por Estado</h1>
-<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 16/12/2026</p>
+<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 17/12/2026</p>
+
 
 <p class="section-label">Estado</p>
 <div class="btn-group" id="estBtns">
@@ -68,18 +69,22 @@ tfoot td.num { text-align: right; }
 <div id="tableWrap"></div>
 
 <script>
+function fmtBRL(v) {
+  return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
 const allData = [
   {f:"ANASTOMAT",cod:"ZSR-DCA-12C",d:"Circuncisão 12C",p:732.0,rs:1,sc:0,sp:0,pr:1,ba:0},
   {f:"ANASTOMAT",cod:"ZSR-DCA-14C",d:"Circuncisão 14C",p:732.0,rs:2,sc:1,sp:1,pr:1,ba:0},
   {f:"ANASTOMAT",cod:"ZSR-DCA-16C",d:"Circuncisão 16C",p:732.0,rs:1,sc:1,sp:1,pr:2,ba:0},
   {f:"ANASTOMAT",cod:"ZSR-DCA-18C",d:"Circuncisão 18C",p:732.0,rs:1,sc:1,sp:2,pr:6,ba:1},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-22C",d:"Circuncisão 22C",p:732.0,rs:5,sc:10,sp:6,pr:10,ba:2},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-26C",d:"Circuncisão 26C",p:732.0,rs:15,sc:15,sp:6,pr:11,ba:5},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-30C",d:"Circuncisão 30C",p:732.0,rs:18,sc:12,sp:6,pr:11,ba:5},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-34C",d:"Circuncisão 34C",p:732.0,rs:14,sc:12,sp:6,pr:10,ba:5},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-22C",d:"Circuncisão 22C",p:732.0,rs:4,sc:10,sp:6,pr:10,ba:2},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-26C",d:"Circuncisão 26C",p:732.0,rs:14,sc:15,sp:6,pr:11,ba:5},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-30C",d:"Circuncisão 30C",p:732.0,rs:17,sc:12,sp:6,pr:11,ba:5},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-34C",d:"Circuncisão 34C",p:732.0,rs:13,sc:12,sp:6,pr:10,ba:5},
   {f:"CALIBER",cod:"VCB-10 X 8",d:"Membrana Reconstrutora",p:3255.0,rs:1,sc:0,sp:3,pr:3,ba:2},
   {f:"ELEFANT",cod:"ASP165",d:"Cânula Irrigação 35cm",p:400.0,rs:4,sc:2,sp:0,pr:1,ba:0},
-  {f:"ELEFANT",cod:"ASP185",d:"Cânula Irrigação 45cm",p:400.0,rs:646,sc:14,sp:32,pr:11,ba:6},
+  {f:"ELEFANT",cod:"ASP185",d:"Cânula Irrigação 45cm",p:400.0,rs:633,sc:14,sp:32,pr:11,ba:6},
   {f:"INFRA",cod:"ES2814",d:"Prótese Titan Infrapubic 14cm",p:17325.0,rs:2,sc:0,sp:0,pr:0,ba:0},
   {f:"INFRA",cod:"ES2816",d:"Prótese Titan Infrapubic 16cm",p:17325.0,rs:4,sc:0,sp:0,pr:0,ba:0},
   {f:"INFRA",cod:"ES2818",d:"Prótese Titan Infrapubic 18cm",p:17325.0,rs:5,sc:0,sp:1,pr:3,ba:0},
@@ -88,8 +93,8 @@ const allData = [
   {f:"KIT DE MONTAGEM",cod:"519150",d:"Kit Montagem s/ Extensor",p:3750.0,rs:2,sc:0,sp:2,pr:2,ba:1},
   {f:"KIT DE MONTAGEM",cod:"519170",d:"Kit Montagem Titan",p:4200.0,rs:0,sc:0,sp:0,pr:0,ba:0},
   {f:"KIT DE MONTAGEM",cod:"519310",d:"Extensor Prótese Titan 0,5",p:750.0,rs:2,sc:0,sp:2,pr:2,ba:1},
-  {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",p:4000.0,rs:11,sc:3,sp:3,pr:8,ba:3},
-  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:8,sc:2,sp:3,pr:8,ba:3},
+  {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",p:4000.0,rs:11,sc:4,sp:3,pr:8,ba:3},
+  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:8,sc:3,sp:3,pr:8,ba:3},
   {f:"MALEAVEL",cod:"519270",d:"Implante Maleável Genesis 13mm",p:4000.0,rs:6,sc:2,sp:3,pr:8,ba:3},
   {f:"NARROW INFRA",cod:"519300",d:"Narrow Kit Montagem Titan",p:1000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
   {f:"NARROW INFRA",cod:"EN2814",d:"Prótese NB Infra 14cm",p:16000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
@@ -143,10 +148,6 @@ document.getElementById('famBtns').addEventListener('click', e => {
 
 document.getElementById('hideZero').addEventListener('change', render);
 
-function fmtBRL(v) {
-  return 'R$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace(/\.(\d{2})$/, ',$1');
-}
-
 function render() {
   const hideZero = document.getElementById('hideZero').checked;
   let data = selFam === 'ALL' ? [...allData] : allData.filter(d=>d.f===selFam);
@@ -169,30 +170,32 @@ function render() {
   document.getElementById('countLabel').textContent = data.length + ' produtos';
 
   let currentFam = '';
-  let html = '<table><thead><tr><th>Família</th><th>Código</th><th>Descrição</th><th class="num">Valor Unit.</th>';
+  let html = '<table><thead><tr><th>Família</th><th>Código</th><th>Descrição</th>';
   states.forEach(s => { html += '<th class="num" style="min-width:60px;">'+sLabels[s]+'</th>'; });
-  html += '<th class="num">Total</th><th class="num">Valor Total</th></tr></thead><tbody>';
+  html += '<th class="num">Total</th><th class="num">Valor Unit.</th><th class="num">Valor Total</th></tr></thead><tbody>';
 
   const totals = {}; states.forEach(s=>totals[s]=0); let gt=0; let grandValor=0;
 
   data.forEach(r => {
-    const t = states.reduce((sum,s)=>sum+r[s],0);
-    const valorTotal = r.p * t;
-    states.forEach(s=>totals[s]+=r[s]); gt+=t; grandValor+=valorTotal;
+    const totalQty = states.reduce((sum,s)=>sum+r[s],0);
+    states.forEach(s=>totals[s]+=r[s]); gt+=totalQty;
+    const valorTotal = r.p * totalQty;
+    grandValor += valorTotal;
     const nf = r.f!==currentFam; if(nf) currentFam=r.f;
     html += '<tr class="'+(nf?'fam-start':'')+'">';
     html += '<td class="fam">'+(nf?r.f:'')+'</td>';
     html += '<td class="cod">'+r.cod+'</td>';
     html += '<td>'+r.d+'</td>';
-    html += '<td class="num">'+fmtBRL(r.p)+'</td>';
     states.forEach(s => { html += '<td class="num">'+(r[s]||'<span class="dash">-</span>')+'</td>'; });
-    html += '<td class="num" style="font-weight:600;">'+t+'</td>';
+    html += '<td class="num" style="font-weight:600;">'+totalQty+'</td>';
+    html += '<td class="num val">'+fmtBRL(r.p)+'</td>';
     html += '<td class="num val">'+fmtBRL(valorTotal)+'</td></tr>';
   });
 
-  html += '</tbody><tfoot><tr><td colspan="3">Total</td><td></td>';
+  html += '</tbody><tfoot><tr><td colspan="3">Total</td>';
   states.forEach(s => { html += '<td class="num">'+totals[s]+'</td>'; });
   html += '<td class="num">'+gt+'</td>';
+  html += '<td class="num"></td>';
   html += '<td class="num val">'+fmtBRL(grandValor)+'</td></tr></tfoot></table>';
 
   if (!data.length) html = '<p style="padding:20px;color:#aaa;">Nenhum produto com saldo para este filtro.</p>';
