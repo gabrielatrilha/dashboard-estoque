@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estoque Emultec por Estado — 21/12/2026</title>
+<title>Estoque Emultec por Estado — 22/12/2026</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; color: #1a1a1a; padding: 24px; }
@@ -43,7 +43,7 @@ tfoot td.num { text-align: right; }
 
 <div id="app">
 <h1>Relatório de Estoque por Estado</h1>
-<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 21/12/2026</p>
+<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 22/12/2026</p>
 
 
 <p class="section-label">Estado</p>
@@ -89,13 +89,13 @@ const allData = [
   {f:"INFRA",cod:"ES2816",d:"Prótese Titan Infrapubic 16cm",p:17325.0,rs:3,sc:0,sp:0,pr:0,ba:1},
   {f:"INFRA",cod:"ES2818",d:"Prótese Titan Infrapubic 18cm",p:17325.0,rs:5,sc:0,sp:1,pr:3,ba:1},
   {f:"INFRA",cod:"ES2820",d:"Prótese Titan Infrapubic 20cm",p:17325.0,rs:5,sc:0,sp:0,pr:0,ba:1},
-  {f:"INFRA",cod:"ES2822",d:"Prótese Titan Infrapubic 22cm",p:17325.0,rs:0,sc:0,sp:0,pr:0,ba:1},
-  {f:"KIT DE MONTAGEM",cod:"519150",d:"Kit Montagem s/ Extensor",p:3750.0,rs:7,sc:0,sp:1,pr:2,ba:2},
+  {f:"INFRA",cod:"ES2822",d:"Prótese Titan Infrapubic 22cm",p:17325.0,rs:2,sc:0,sp:0,pr:0,ba:1},
+  {f:"KIT DE MONTAGEM",cod:"519150",d:"Kit Montagem s/ Extensor",p:3750.0,rs:15,sc:0,sp:1,pr:2,ba:2},
   {f:"KIT DE MONTAGEM",cod:"519170",d:"Kit Montagem Titan",p:4200.0,rs:0,sc:0,sp:0,pr:0,ba:0},
-  {f:"KIT DE MONTAGEM",cod:"519310",d:"Extensor Prótese Titan 0,5",p:750.0,rs:11,sc:0,sp:1,pr:2,ba:2},
+  {f:"KIT DE MONTAGEM",cod:"519310",d:"Extensor Prótese Titan 0,5",p:750.0,rs:20,sc:0,sp:1,pr:2,ba:2},
   {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",p:4000.0,rs:12,sc:3,sp:2,pr:7,ba:3},
-  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:8,sc:2,sp:3,pr:7,ba:3},
-  {f:"MALEAVEL",cod:"519270",d:"Implante Maleável Genesis 13mm",p:4000.0,rs:3,sc:2,sp:2,pr:7,ba:3},
+  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:13,sc:2,sp:3,pr:7,ba:3},
+  {f:"MALEAVEL",cod:"519270",d:"Implante Maleável Genesis 13mm",p:4000.0,rs:8,sc:2,sp:2,pr:7,ba:3},
   {f:"NARROW INFRA",cod:"519300",d:"Narrow Kit Montagem Titan",p:1000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
   {f:"NARROW INFRA",cod:"EN2814",d:"Prótese NB Infra 14cm",p:16000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
   {f:"NARROW INFRA",cod:"EN2816",d:"Prótese NB Infra 16cm",p:16000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
@@ -108,7 +108,7 @@ const allData = [
   {f:"PENO",cod:"ES2914",d:"Prótese Titan Escrotal 14cm",p:17325.0,rs:1,sc:0,sp:2,pr:2,ba:1},
   {f:"PENO",cod:"ES2916",d:"Prótese Titan Escrotal 16cm",p:17325.0,rs:3,sc:0,sp:2,pr:2,ba:1},
   {f:"PENO",cod:"ES2918",d:"Prótese Titan Escrotal 18cm",p:17325.0,rs:4,sc:0,sp:2,pr:3,ba:1},
-  {f:"PENO",cod:"ES2920",d:"Prótese Titan Escrotal 20cm",p:17325.0,rs:1,sc:0,sp:1,pr:1,ba:0},
+  {f:"PENO",cod:"ES2920",d:"Prótese Titan Escrotal 20cm",p:17325.0,rs:2,sc:0,sp:1,pr:1,ba:0},
   {f:"PENO",cod:"ES2922",d:"Prótese Titan Escrotal 22cm",p:17325.0,rs:2,sc:0,sp:1,pr:2,ba:1},
   {f:"RESERVATORIO",cod:"ER8075",d:"Reservatório OTR 75cc",p:6350.0,rs:2,sc:0,sp:2,pr:2,ba:1},
   {f:"RESERVATORIO",cod:"ER8125",d:"Reservatório OTR 125cc",p:6050.0,rs:9,sc:0,sp:1,pr:2,ba:1},
