@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estoque Emultec por Estado — 22/12/2026</title>
+<title>Estoque Emultec por Estado — 23/12/2026</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; color: #1a1a1a; padding: 24px; }
@@ -43,7 +43,7 @@ tfoot td.num { text-align: right; }
 
 <div id="app">
 <h1>Relatório de Estoque por Estado</h1>
-<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 22/12/2026</p>
+<p class="subtitle">Fonte: bi.emultec.com.br — estoque_analítico (Locais) — 23/12/2026</p>
 
 
 <p class="section-label">Estado</p>
@@ -79,12 +79,12 @@ const allData = [
   {f:"ANASTOMAT",cod:"ZSR-DCA-16C",d:"Circuncisão 16C",p:732.0,rs:1,sc:1,sp:1,pr:2,ba:0},
   {f:"ANASTOMAT",cod:"ZSR-DCA-18C",d:"Circuncisão 18C",p:732.0,rs:1,sc:1,sp:2,pr:6,ba:1},
   {f:"ANASTOMAT",cod:"ZSR-DCA-22C",d:"Circuncisão 22C",p:732.0,rs:5,sc:10,sp:5,pr:10,ba:2},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-26C",d:"Circuncisão 26C",p:732.0,rs:13,sc:15,sp:6,pr:11,ba:5},
-  {f:"ANASTOMAT",cod:"ZSR-DCA-30C",d:"Circuncisão 30C",p:732.0,rs:14,sc:12,sp:5,pr:12,ba:5},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-26C",d:"Circuncisão 26C",p:732.0,rs:12,sc:15,sp:6,pr:11,ba:5},
+  {f:"ANASTOMAT",cod:"ZSR-DCA-30C",d:"Circuncisão 30C",p:732.0,rs:13,sc:12,sp:5,pr:12,ba:6},
   {f:"ANASTOMAT",cod:"ZSR-DCA-34C",d:"Circuncisão 34C",p:732.0,rs:10,sc:14,sp:6,pr:12,ba:5},
-  {f:"CALIBER",cod:"VCB-10 X 8",d:"Membrana Reconstrutora",p:3255.0,rs:1,sc:0,sp:4,pr:3,ba:2},
+  {f:"CALIBER",cod:"VCB-10 X 8",d:"Membrana Reconstrutora",p:3255.0,rs:11,sc:0,sp:4,pr:3,ba:2},
   {f:"ELEFANT",cod:"ASP165",d:"Cânula Irrigação 35cm",p:400.0,rs:4,sc:2,sp:0,pr:1,ba:0},
-  {f:"ELEFANT",cod:"ASP185",d:"Cânula Irrigação 45cm",p:400.0,rs:603,sc:14,sp:12,pr:9,ba:6},
+  {f:"ELEFANT",cod:"ASP185",d:"Cânula Irrigação 45cm",p:400.0,rs:602,sc:14,sp:12,pr:9,ba:6},
   {f:"INFRA",cod:"ES2814",d:"Prótese Titan Infrapubic 14cm",p:17325.0,rs:1,sc:0,sp:0,pr:0,ba:1},
   {f:"INFRA",cod:"ES2816",d:"Prótese Titan Infrapubic 16cm",p:17325.0,rs:3,sc:0,sp:0,pr:0,ba:1},
   {f:"INFRA",cod:"ES2818",d:"Prótese Titan Infrapubic 18cm",p:17325.0,rs:5,sc:0,sp:1,pr:3,ba:1},
@@ -93,8 +93,8 @@ const allData = [
   {f:"KIT DE MONTAGEM",cod:"519150",d:"Kit Montagem s/ Extensor",p:3750.0,rs:15,sc:0,sp:1,pr:2,ba:2},
   {f:"KIT DE MONTAGEM",cod:"519170",d:"Kit Montagem Titan",p:4200.0,rs:0,sc:0,sp:0,pr:0,ba:0},
   {f:"KIT DE MONTAGEM",cod:"519310",d:"Extensor Prótese Titan 0,5",p:750.0,rs:20,sc:0,sp:1,pr:2,ba:2},
-  {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",p:4000.0,rs:12,sc:3,sp:2,pr:7,ba:3},
-  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:13,sc:2,sp:3,pr:7,ba:3},
+  {f:"MALEAVEL",cod:"519250",d:"Implante Maleável Genesis 9,5mm",p:4000.0,rs:13,sc:3,sp:2,pr:7,ba:3},
+  {f:"MALEAVEL",cod:"519260",d:"Implante Maleável Genesis 11mm",p:4000.0,rs:14,sc:2,sp:3,pr:7,ba:3},
   {f:"MALEAVEL",cod:"519270",d:"Implante Maleável Genesis 13mm",p:4000.0,rs:8,sc:2,sp:2,pr:7,ba:3},
   {f:"NARROW INFRA",cod:"519300",d:"Narrow Kit Montagem Titan",p:1000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
   {f:"NARROW INFRA",cod:"EN2814",d:"Prótese NB Infra 14cm",p:16000.0,rs:1,sc:0,sp:0,pr:0,ba:0},
